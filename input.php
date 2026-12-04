@@ -43,3 +43,8 @@ function fetchInput($day) {
     fclose($fp);
     return $input;
 }
+
+function fetchLines($day): array
+{
+    return explode("\n", fetchInput($day));
+}

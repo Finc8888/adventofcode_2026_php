@@ -3,27 +3,24 @@
 require_once(__DIR__ . '/input.php');
 loadEnv(__DIR__ . '/.env'); // chmod 600 .env
 
-function solvePart1($day = 3)
+function solvePart1(array $lines): int
 {
-    foreach (explode("\n", fetchInput($day)) as $row) {
+    foreach ($lines as $row) {
         if (trim($row) === '') {
             continue;
         }
-        echo $row;
+
+        break;
     }
     return 0;
 }
 
-function solvePart2($day = 3)
+function solvePart2(array $lines): int
 {
-    foreach (explode("\n", fetchInput($day)) as $row) {
-        if (trim($row) === '') {
-            continue;
-        }
-        echo $row;
-    }
     return 0;
 }
 
-echo solvePart1() . PHP_EOL;
-echo solvePart2() . PHP_EOL;
+if (realpath($argv[0] ?? '') === __FILE__) {
+    echo solvePart1(fetchLines(4)) . PHP_EOL;
+    // echo solvePart2(fetchLines(4)) . PHP_EOL;
+}
